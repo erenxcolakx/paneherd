@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.12.0
+
+- Own git worktree: tick *Own git worktree* next to *New session* in the sidebar, or run *New Session in Own Git Worktree*, and the pane runs in a fresh worktree on its own `paneherd/` branch, under `.claude/worktrees/` in the repository. Agents in the same repository no longer overwrite each other's files. Closing the pane removes the worktree and branch only when the pane never took a prompt and nothing in it changed; otherwise it is kept (so work is never lost and the saved conversation can still be resumed). Outside a git repository the session opens as before.
+
+## 0.11.2
+
+- Task queue: prompts you queued stay queued across a window reload, for the panes that come back. A prompt that was being typed in at that moment comes back as failed, so it is never typed twice.
+- Run summary: the card shows roughly how much of your 5-hour limit the session had used (Claude Code panes).
+
 ## 0.11.1
 
 - README: describes the run summary and the project filter for saved sessions, with an example card.
