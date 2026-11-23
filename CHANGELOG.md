@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.6
+
+- On the free plan, the first time two panes wait for permission at once, or the third permission prompt comes up, a notice offers the free 7-day Pro trial: Pro answers every pane's prompts from one inbox in the sidebar. It shows once, only if the trial has not been used, and the count stays on this computer. Nothing else changed.
+- The store listing and the top of the README now say that the Pro trial is 7 days with no card.
+
 ## 0.18.5
 
 - The store listing now says what Paneherd is for: multiple Claude Code and Codex sessions, git worktrees and notifications. Nothing else changed.

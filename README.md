@@ -4,6 +4,8 @@ Run Claude Code, Codex and other agent CLIs side by side in a grid, in VS Code o
 
 **Free:** unlimited sessions · notifications · usage limits · worktrees · phone remote  **Pro, $2.99 once:** conflict guard · limit forecast · merge queue · permission inbox
 
+**Try Pro free for 7 days, no card:** click *Try Pro free* in the sidebar.
+
 ![Paneherd overview: agent sessions in a grid, live status, usage limits and worktree review](https://raw.githubusercontent.com/erenxcolakx/paneherd/main/images/overview.gif)
 
 ### Every agent in its own terminal pane
