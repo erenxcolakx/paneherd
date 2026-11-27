@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.7
+
+- The store listing name now reads "Paneherd: Multiple Claude Code Sessions & Codex, Git Worktrees, Notifications". No code change.
+- README: Antigravity panes do show status (one line said they did not), and a line asks anyone who stopped or skipped the Pro trial to say why.
+
 ## 0.18.6
 
 - On the free plan, the first time two panes wait for permission at once, or the third permission prompt comes up, a notice offers the free 7-day Pro trial: Pro answers every pane's prompts from one inbox in the sidebar. It shows once, only if the trial has not been used, and the count stays on this computer. Nothing else changed.
