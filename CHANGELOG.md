@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.9
+
+- Codex limits: Codex's session log can also hold a limit for a single model (for example the Spark model), which can read 0% while your general limit does not. Paneherd could show that one as your usage. It now skips it and shows the newest report of your general limit among your recent sessions.
+
 ## 0.18.8
 
 - Copying from Claude Code's fullscreen view works in Paneherd's own terminal. Claude said "copied N chars to clipboard" while the clipboard stayed as it was: a pane ignored the code Claude sends the terminal to copy (OSC 52), and its other way on Windows, a PowerShell command with a 2-second limit, can run out of time on a busy computer. Panes now take that code, as VS Code's terminal does, and so does any other program that copies with it. A program cannot read your clipboard this way.
