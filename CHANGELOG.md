@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.8
+
+- Copying from Claude Code's fullscreen view works in Paneherd's own terminal. Claude said "copied N chars to clipboard" while the clipboard stayed as it was: a pane ignored the code Claude sends the terminal to copy (OSC 52), and its other way on Windows, a PowerShell command with a 2-second limit, can run out of time on a busy computer. Panes now take that code, as VS Code's terminal does, and so does any other program that copies with it. A program cannot read your clipboard this way.
+- The store description no longer names the conflict guard.
+
 ## 0.18.7
 
 - The store listing name now reads "Paneherd: Multiple Claude Code Sessions & Codex, Git Worktrees, Notifications". No code change.
