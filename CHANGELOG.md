@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.19.0
+
+- Paneherd is free: every feature is on for everyone, with no key, trial or plan. That includes the permission inbox, conflict guard, pane budget, task queue, lead sessions, merge queue, review by another agent, limit forecast, and answering prompts from your phone and Chrome.
+- Keys bought before are no longer needed. Nothing changes for their owners; thank you for supporting Paneherd early.
+- The sidebar no longer shows a plan, a trial or a key button, and the *Enter License Key*, *Start 7-Day Pro Trial* and *Remove License Key* commands are gone.
+
 ## 0.18.9
 
 - Codex limits: Codex's session log can also hold a limit for a single model (for example the Spark model), which can read 0% while your general limit does not. Paneherd could show that one as your usage. It now skips it and shows the newest report of your general limit among your recent sessions.
