@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.2
+
+- Paneherd's own terminal: a web link opens with a plain click (unless text is selected), and a URL an agent printed over several rows, such as Claude Code's sign-in address, opens whole instead of cut. File links still need Ctrl or Cmd and a click.
+
 ## 0.19.1
 
 - Paneherd is open source under the MIT license: the source is at github.com/erenxcolakx/paneherd, and the license file in the extension is now MIT instead of the draft end-user terms.

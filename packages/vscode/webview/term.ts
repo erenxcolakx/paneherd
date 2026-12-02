@@ -8,10 +8,10 @@ import { Terminal, type IBufferRange, type ILink, type ITheme } from '@xterm/xte
 import { FitAddon } from '@xterm/addon-fit';
 import { SearchAddon, type ISearchOptions } from '@xterm/addon-search';
 import { Unicode11Addon } from '@xterm/addon-unicode11';
-import { WebLinksAddon } from '@xterm/addon-web-links';
 import { WebglAddon } from '@xterm/addon-webgl';
 import { trimCanvasFonts } from './canvasFont.ts';
 import { osc52Text } from './osc52.ts';
+import { urlsAt } from './urlLinks.ts';
 
 declare function acquireVsCodeApi(): { postMessage(m: unknown): void; setState(s: unknown): void };
 const host = acquireVsCodeApi();
@@ -112,9 +112,9 @@ term.loadAddon(search);
 const unicode = new Unicode11Addon();
 term.loadAddon(unicode);
 term.unicode.activeVersion = '11';
-// Links open with Ctrl+click (Cmd+click on macOS), as in VS Code's terminal; a plain click selects.
+// File links open with Ctrl+click (Cmd+click on macOS), as in VS Code's terminal. A web link opens
+// with a plain click too, unless text is selected: that click then ends a selection (urlLinks.ts).
 const withModifier = (e: MouseEvent) => (mac ? e.metaKey : e.ctrlKey);
-term.loadAddon(new WebLinksAddon((e, uri) => withModifier(e) && host.postMessage({ t: 'link', uri })));
 term.open(box);
 
 // WebGL draws box and block characters edge to edge, which the DOM renderer leaves gaps in.
@@ -126,6 +126,27 @@ try {
 } catch (err) {
   host.postMessage({ t: 'log', d: `WebGL unavailable: ${String(err)}` });
 }
+
+// ------------------------------------------------------------------ web links
+
+term.registerLinkProvider({
+  provideLinks(y, callback) {
+    const buf = term.buffer.active;
+    const spans = urlsAt(y, (n) => buf.getLine(n - 1)?.translateToString(true) ?? '', term.cols, buf.length);
+    callback(
+      spans.length
+        ? spans.map((u): ILink => ({
+            range: { start: { x: u.startX, y: u.startY }, end: { x: u.endX, y: u.endY } },
+            text: u.text,
+            decorations: { pointerCursor: true, underline: true },
+            activate: (e, text) => {
+              if (withModifier(e) || !term.hasSelection()) host.postMessage({ t: 'link', uri: text });
+            },
+          }))
+        : undefined,
+    );
+  },
+});
 
 // ------------------------------------------------------------------ file links
 
