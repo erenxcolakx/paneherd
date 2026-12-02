@@ -1,0 +1,51 @@
+{
+  "name": { "message": "Paneherd Companion" },
+  "description": { "message": "Paneherd VS Code eklentisindeki Claude Code panelleri için Chrome'da rozet, bildirim ve izin yanıtlama. Yalnızca yerel." },
+
+  "titleUnpaired": { "message": "Paneherd: VS Code'a bağlı değil" },
+  "titleNoWindow": { "message": "Paneherd: VS Code bekleniyor" },
+  "titleWaiting": { "message": "Paneherd: $COUNT$ panel sizi bekliyor", "placeholders": { "count": { "content": "$1" } } },
+  "titleIdle": { "message": "Paneherd: sizi bekleyen panel yok" },
+
+  "state_starting": { "message": "Başlıyor" },
+  "state_ready": { "message": "Hazır" },
+  "state_working": { "message": "Çalışıyor" },
+  "state_permission": { "message": "İzin bekliyor" },
+  "state_question": { "message": "Soru soruyor" },
+  "state_finished": { "message": "Sıra sizde" },
+  "state_exited": { "message": "Bitti" },
+
+  "allow": { "message": "İzin ver" },
+  "always": { "message": "Her zaman" },
+  "alwaysTitle": { "message": "İzin ver ve bunun gibi çağrılar için bir daha sorma (onay ekranındaki \"bir daha sorma\")" },
+  "deny": { "message": "Reddet" },
+  "show": { "message": "Göster" },
+  "showTitle": { "message": "Bu paneli düzenleyicide göster" },
+  "permissions": { "message": "İzin istekleri" },
+  "panes": { "message": "Paneller" },
+  "noPanes": { "message": "Bu pencerede açık panel yok." },
+  "proInbox": { "message": "Paneherd Pro ile izin isteklerini buradan yanıtlayın." },
+  "forget": { "message": "Bu tarayıcının bağlantısını kes" },
+  "forgetTitle": { "message": "Eşleştirmeyi unut. Yeniden bağlanmak için VS Code'dan yeni bir kod girin." },
+
+  "waitingTitle": { "message": "VS Code bekleniyor" },
+  "waitingText": { "message": "Eşleştirildi. Paneherd'ün çalıştığı bir VS Code penceresi açın; 30 saniye içinde burada görünür." },
+
+  "pairTitle": { "message": "VS Code'a bağlan" },
+  "pairStep1": { "message": "VS Code veya Cursor'a Paneherd 0.5 ya da daha yenisini kurun." },
+  "pairStep2": { "message": "Komut Paleti'nden “Paneherd: Chrome Yardımcısını Bağla…” komutunu çalıştırın." },
+  "pairStep3": { "message": "Gösterilen kodu girin:" },
+  "codeLabel": { "message": "Eşleştirme kodu" },
+  "connect": { "message": "Bağlan" },
+  "connecting": { "message": "Bağlanıyor…" },
+  "pairError_format": { "message": "VS Code'un gösterdiği 6 karakteri girin, örneğin ABC-DEF." },
+  "pairError_code": { "message": "VS Code bu kodu kabul etmedi. Kod bir kez ve 5 dakika geçerlidir: yeni kod için komutu tekrar çalıştırın." },
+  "pairError_version": { "message": "VS Code'daki Paneherd ile bu eklentinin sürümleri uyuşmuyor. İkisini de güncelleyin." },
+  "pairError_nowindow": { "message": "Kod bekleyen bir VS Code penceresi yok. Önce komutu VS Code'da çalıştırın." },
+
+  "openTitle": { "message": "Düzenleyici açılıyor…" },
+  "opening": { "message": "Düzenleyici panelde açılıyor…" },
+  "openHint": { "message": "Chrome sorarsa düzenleyiciyi açmasına izin verin. Bu sekme kendiliğinden kapanır." },
+  "openFailed": { "message": "Bu bağlantı bir düzenleyici açamaz." },
+  "close": { "message": "Kapat" }
+}

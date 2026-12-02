@@ -1,0 +1,12 @@
+src/**
+test/**
+dist/test/**
+dist/**/*.map
+dist/*.vsix
+tsconfig.json
+esbuild.mjs
+node_modules/**
+**/*.ts
+**/*claude-notify-signals*
+webview/**
+scripts/**

@@ -1,0 +1,107 @@
+{
+  "name": "usage-meter",
+  "displayName": "Codex Usage & Claude Code Usage Meter",
+  "description": "Your Codex and Claude Code usage limits (5-hour and weekly) in the status bar, with reset times and a warning before you run out. Reads local files only; no account, no telemetry.",
+  "version": "0.2.5",
+  "publisher": "paneherd",
+  "license": "MIT",
+  "homepage": "https://paneherd.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/erenxcolakx/paneherd.git"
+  },
+  "bugs": {
+    "url": "https://github.com/erenxcolakx/paneherd/issues"
+  },
+  "private": true,
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "claude code usage",
+    "claude usage limits",
+    "claude code limits",
+    "claude code rate limit",
+    "codex usage",
+    "codex limits",
+    "codex rate limit",
+    "usage meter",
+    "usage limits",
+    "token usage",
+    "5 hour limit",
+    "weekly limit",
+    "status bar",
+    "claude code",
+    "codex",
+    "claude usage",
+    "claude code status bar",
+    "claude code quota",
+    "codex quota"
+  ],
+  "icon": "media/icon.png",
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "usageMeter.show",
+        "title": "Usage Meter: Show Limits"
+      },
+      {
+        "command": "usageMeter.enableClaude",
+        "title": "Usage Meter: Show Claude Code Limits"
+      },
+      {
+        "command": "usageMeter.disableClaude",
+        "title": "Usage Meter: Stop Reading Claude Code Limits"
+      },
+      {
+        "command": "usageMeter.refresh",
+        "title": "Usage Meter: Refresh"
+      }
+    ],
+    "configuration": {
+      "title": "Usage Meter",
+      "properties": {
+        "usageMeter.showClaude": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show Claude Code's limits in the status bar."
+        },
+        "usageMeter.showCodex": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show Codex's limits in the status bar."
+        },
+        "usageMeter.showCache": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show when the prompt cache of the Claude Code session you are working in runs out, and what a reply costs after that. The status bar mentions it only in the last 10 minutes or once it has run out; the tooltip always has it."
+        },
+        "usageMeter.warnAt": {
+          "type": "number",
+          "default": 85,
+          "minimum": 0,
+          "maximum": 100,
+          "markdownDescription": "Warn once per limit window when it passes this percentage, and color the status bar item. `0` turns warnings off."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "package": "node esbuild.mjs --production && vsce package --no-dependencies --out dist/"
+  },
+  "dependencies": {
+    "@paneherd/core": "0.1.0"
+  }
+}

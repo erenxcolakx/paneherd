@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.vsix
+.vscode-test/
+.e2e/
+# License signing keys never live in the repository.
+*.pem
+signing/
+.e2e-cwd/
+
+# Local state and secrets of wrangler and other tools.
+.wrangler/
+.dev.vars*
+.env
+.env.*
+*.key
+# Stray zero-byte files a notification hook writes into the working directory.
+*claude-notify-signals*
+
+# VS Code development instance data (crash dumps)
+.vscode-dev/

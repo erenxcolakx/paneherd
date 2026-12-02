@@ -1,0 +1,10 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    // The smoke test runs in Node and drives the real companion server, which
+    // lives in the editor package (bundled there, so resolved the same way).
+    "module": "Preserve",
+    "moduleResolution": "Bundler"
+  },
+  "include": ["."]
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.1
+
+- Paneherd is open source under the MIT license: the source is at github.com/erenxcolakx/paneherd, and the license file in the extension is now MIT instead of the draft end-user terms.
+- The privacy notes no longer mention a license check; there is none.
+
 ## 0.19.0
 
 - Paneherd is free: every feature is on for everyone, with no key, trial or plan. That includes the permission inbox, conflict guard, pane budget, task queue, lead sessions, merge queue, review by another agent, limit forecast, and answering prompts from your phone and Chrome.

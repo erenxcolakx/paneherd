@@ -1,0 +1,859 @@
+{
+  "name": "paneherd",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.19.1",
+  "publisher": "paneherd",
+  "license": "MIT",
+  "homepage": "https://paneherd.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/erenxcolakx/paneherd.git"
+  },
+  "bugs": {
+    "url": "https://github.com/erenxcolakx/paneherd/issues"
+  },
+  "private": true,
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "claude code",
+    "claude code sessions",
+    "multiple claude code sessions",
+    "claude code notifications",
+    "claude code worktree",
+    "git worktree",
+    "worktree",
+    "codex",
+    "codex cli",
+    "claude code permissions",
+    "claude code remote",
+    "claude code yolo",
+    "claude usage limits",
+    "codex usage",
+    "parallel agents",
+    "multi-agent",
+    "ai agents",
+    "copilot cli",
+    "gemini cli",
+    "cursor cli",
+    "antigravity",
+    "split terminal",
+    "claude code split",
+    "claude code sound",
+    "agent notifications",
+    "merge queue",
+    "code review",
+    "claude terminal",
+    "phone",
+    "skip permissions"
+  ],
+  "icon": "media/icon.png",
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "%untrusted%"
+    },
+    "virtualWorkspaces": false
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onUri",
+    "onWebviewPanel:paneherd.pane"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "paneherd",
+          "title": "%displayName%",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "paneherd": [
+        {
+          "type": "webview",
+          "id": "paneherd.sidebar",
+          "name": "%view.sessions%"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "paneherd.newSession",
+        "title": "%cmd.newSession%",
+        "category": "%displayName%",
+        "icon": "$(add)"
+      },
+      {
+        "command": "paneherd.newSessionInWorktree",
+        "title": "%cmd.newSessionInWorktree%",
+        "category": "%displayName%"
+      },
+      {
+        "command": "paneherd.newSessionWithProfile",
+        "title": "%cmd.newSessionWithProfile%",
+        "category": "%displayName%"
+      },
+      {
+        "command": "paneherd.newSessionSkipPermissions",
+        "title": "%cmd.newSessionSkipPermissions%",
+        "category": "%displayName%"
+      },
+      {
+        "command": "paneherd.newSessionInWorktreeFromBranch",
+        "title": "%cmd.newSessionInWorktreeFromBranch%",
+        "category": "%displayName%"
+      },
+      {
+        "command": "paneherd.reviewWorktrees",
+        "title": "%cmd.reviewWorktrees%",
+        "category": "%displayName%",
+        "icon": "$(git-branch)"
+      },
+      {
+        "command": "paneherd.mergeQueue",
+        "title": "%cmd.mergeQueue%",
+        "category": "%displayName%",
+        "icon": "$(git-merge)"
+      },
+      {
+        "command": "paneherd.queueLater",
+        "title": "%cmd.queueLater%",
+        "category": "%displayName%",
+        "icon": "$(clock)"
+      },
+      {
+        "command": "paneherd.crossReview",
+        "title": "%cmd.crossReview%",
+        "category": "%displayName%",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "paneherd.newLeadSession",
+        "title": "%cmd.newLeadSession%",
+        "category": "%displayName%",
+        "icon": "$(organization)"
+      },
+      {
+        "command": "paneherd.newCodexSession",
+        "title": "%cmd.newCodexSession%",
+        "category": "%displayName%",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "paneherd.newCopilotSession",
+        "title": "%cmd.newCopilotSession%",
+        "category": "%displayName%",
+        "icon": "$(copilot)"
+      },
+      {
+        "command": "paneherd.newGeminiSession",
+        "title": "%cmd.newGeminiSession%",
+        "category": "%displayName%",
+        "icon": "$(star-full)"
+      },
+      {
+        "command": "paneherd.newAntigravitySession",
+        "title": "%cmd.newAntigravitySession%",
+        "category": "%displayName%",
+        "icon": "$(flame)"
+      },
+      {
+        "command": "paneherd.newCursorSession",
+        "title": "%cmd.newCursorSession%",
+        "category": "%displayName%",
+        "icon": "$(robot)"
+      },
+      {
+        "command": "paneherd.newOpencodeSession",
+        "title": "%cmd.newOpencodeSession%",
+        "category": "%displayName%",
+        "icon": "$(code)"
+      },
+      {
+        "command": "paneherd.newQwenSession",
+        "title": "%cmd.newQwenSession%",
+        "category": "%displayName%",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "paneherd.newDroidSession",
+        "title": "%cmd.newDroidSession%",
+        "category": "%displayName%",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "paneherd.addLocalAgent",
+        "title": "%cmd.addLocalAgent%",
+        "category": "%displayName%",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "paneherd.manageLocalAgents",
+        "title": "%cmd.manageLocalAgents%",
+        "category": "%displayName%"
+      },
+      {
+        "command": "paneherd.resumeSession",
+        "title": "%cmd.resumeSession%",
+        "category": "%displayName%",
+        "icon": "$(history)"
+      },
+      {
+        "command": "paneherd.broadcast",
+        "title": "%cmd.broadcast%",
+        "category": "%displayName%",
+        "icon": "$(broadcast)"
+      },
+      {
+        "command": "paneherd.queue",
+        "title": "%cmd.queue%",
+        "category": "%displayName%",
+        "icon": "$(list-ordered)"
+      },
+      {
+        "command": "paneherd.focusNextWaiting",
+        "title": "%cmd.focusNextWaiting%",
+        "category": "%displayName%"
+      },
+      {
+        "command": "paneherd.tokenDiet",
+        "title": "%cmd.tokenDiet%",
+        "category": "%displayName%"
+      },
+      {
+        "command": "paneherd.handoff",
+        "title": "%cmd.handoff%",
+        "category": "%displayName%"
+      },
+      {
+        "command": "paneherd.startFresh",
+        "title": "%cmd.startFresh%",
+        "category": "%displayName%"
+      },
+      {
+        "command": "paneherd.addAgentRule",
+        "title": "%cmd.addAgentRule%",
+        "category": "%displayName%"
+      },
+      {
+        "command": "paneherd.arrange",
+        "title": "%cmd.arrange%",
+        "category": "%displayName%",
+        "icon": "$(layout)"
+      },
+      {
+        "command": "paneherd.pairCompanion",
+        "title": "%cmd.pairCompanion%",
+        "category": "%displayName%"
+      },
+      {
+        "command": "paneherd.unpairCompanion",
+        "title": "%cmd.unpairCompanion%",
+        "category": "%displayName%"
+      },
+      {
+        "command": "paneherd.showTour",
+        "title": "%cmd.showTour%",
+        "category": "%displayName%"
+      },
+      {
+        "command": "paneherd.pairPhone",
+        "title": "%cmd.pairPhone%",
+        "category": "%displayName%",
+        "icon": "$(device-mobile)"
+      },
+      {
+        "command": "paneherd.unpairPhones",
+        "title": "%cmd.unpairPhones%",
+        "category": "%displayName%"
+      },
+      {
+        "command": "paneherd.alertsOn",
+        "title": "%cmd.alertsOn%",
+        "category": "%displayName%",
+        "icon": "$(bell-slash)"
+      },
+      {
+        "command": "paneherd.alertsOff",
+        "title": "%cmd.alertsOff%",
+        "category": "%displayName%",
+        "icon": "$(bell)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "paneherd.alertsOff",
+          "when": "view == paneherd.sidebar && paneherd.bellOn",
+          "group": "navigation@4"
+        },
+        {
+          "command": "paneherd.alertsOn",
+          "when": "view == paneherd.sidebar && !paneherd.bellOn",
+          "group": "navigation@4"
+        },
+        {
+          "command": "paneherd.newSession",
+          "when": "view == paneherd.sidebar",
+          "group": "navigation@1"
+        },
+        {
+          "command": "paneherd.arrange",
+          "when": "view == paneherd.sidebar",
+          "group": "navigation@2"
+        },
+        {
+          "command": "paneherd.pairPhone",
+          "when": "view == paneherd.sidebar",
+          "group": "navigation@3"
+        },
+        {
+          "command": "paneherd.reviewWorktrees",
+          "when": "view == paneherd.sidebar",
+          "group": "worktree@1"
+        },
+        {
+          "command": "paneherd.mergeQueue",
+          "when": "view == paneherd.sidebar",
+          "group": "worktree@2"
+        },
+        {
+          "command": "paneherd.crossReview",
+          "when": "view == paneherd.sidebar",
+          "group": "worktree@3"
+        },
+        {
+          "command": "paneherd.handoff",
+          "when": "view == paneherd.sidebar",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "paneherd.queueLater",
+          "when": "view == paneherd.sidebar",
+          "group": "1_actions@2"
+        },
+        {
+          "command": "paneherd.showTour",
+          "when": "view == paneherd.sidebar",
+          "group": "help@1"
+        }
+      ]
+    },
+    "colors": [
+      {
+        "id": "paneherd.ready",
+        "description": "%color.ready%",
+        "defaults": { "dark": "#3FB950", "light": "#1A7F37", "highContrast": "#89D185", "highContrastLight": "#1A7F37" }
+      },
+      {
+        "id": "paneherd.working",
+        "description": "%color.working%",
+        "defaults": { "dark": "#4EA1FF", "light": "#0969DA", "highContrast": "#75BEFF", "highContrastLight": "#0F4A85" }
+      },
+      {
+        "id": "paneherd.waiting",
+        "description": "%color.waiting%",
+        "defaults": { "dark": "#F0883E", "light": "#A65300", "highContrast": "#FFB454", "highContrastLight": "#8F4700" }
+      },
+      {
+        "id": "paneherd.error",
+        "description": "%color.error%",
+        "defaults": { "dark": "#F85149", "light": "#CF222E", "highContrast": "#F48771", "highContrastLight": "#B5200D" }
+      }
+    ],
+    "configuration": {
+      "title": "%displayName%",
+      "properties": {
+        "paneherd.claudePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.claudePath%"
+        },
+        "paneherd.extraArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "%config.extraArgs%"
+        },
+        "paneherd.gridColumns": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "default": "auto",
+          "markdownDescription": "%config.gridColumns%"
+        },
+        "paneherd.notifications": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.notifications%"
+        },
+        "paneherd.sound": {
+          "type": "string",
+          "enum": [
+            "off",
+            "finished",
+            "needsYou"
+          ],
+          "enumDescriptions": [
+            "%config.sound.off%",
+            "%config.sound.finished%",
+            "%config.sound.needsYou%"
+          ],
+          "default": "off",
+          "markdownDescription": "%config.sound%"
+        },
+        "paneherd.usageLimits": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.usageLimits%"
+        },
+        "paneherd.liveClaudeUsage": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "%config.liveClaudeUsage%"
+        },
+        "paneherd.remoteRelay": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.remoteRelay%"
+        },
+        "paneherd.permissionInbox": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.permissionInbox%"
+        },
+        "paneherd.conflictGuard": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.conflictGuard%"
+        },
+        "paneherd.paneBudget": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 100,
+          "markdownDescription": "%config.paneBudget%"
+        },
+        "paneherd.orchestration.maxWorkers": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 20,
+          "markdownDescription": "%config.orchestration.maxWorkers%"
+        },
+        "paneherd.orchestration.maxWorkersPerGoal": {
+          "type": "number",
+          "default": 6,
+          "minimum": 1,
+          "maximum": 20,
+          "markdownDescription": "%config.orchestration.maxWorkersPerGoal%"
+        },
+        "paneherd.orchestration.tiers": {
+          "type": "object",
+          "default": {
+            "light": { "agent": "claude", "model": "haiku", "effort": "low" },
+            "standard": { "agent": "claude", "model": "sonnet", "effort": "medium" },
+            "heavy": { "agent": "claude", "model": "opus", "effort": "high" }
+          },
+          "properties": {
+            "light": { "type": "object", "properties": { "agent": { "type": "string", "enum": ["claude", "codex"] }, "model": { "type": "string" }, "effort": { "type": "string", "enum": ["low", "medium", "high"] } } },
+            "standard": { "type": "object", "properties": { "agent": { "type": "string", "enum": ["claude", "codex"] }, "model": { "type": "string" }, "effort": { "type": "string", "enum": ["low", "medium", "high"] } } },
+            "heavy": { "type": "object", "properties": { "agent": { "type": "string", "enum": ["claude", "codex"] }, "model": { "type": "string" }, "effort": { "type": "string", "enum": ["low", "medium", "high"] } } }
+          },
+          "additionalProperties": false,
+          "markdownDescription": "%config.orchestration.tiers%"
+        },
+        "paneherd.paneBudgetStep": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 100,
+          "markdownDescription": "%config.paneBudgetStep%"
+        },
+        "paneherd.claudeProfiles": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "string"
+          },
+          "scope": "machine",
+          "markdownDescription": "%config.claudeProfiles%"
+        },
+        "paneherd.worktreeBase": {
+          "type": "string",
+          "enum": [
+            "current",
+            "ask"
+          ],
+          "enumDescriptions": [
+            "%config.worktreeBase.current%",
+            "%config.worktreeBase.ask%"
+          ],
+          "default": "current",
+          "markdownDescription": "%config.worktreeBase%"
+        },
+        "paneherd.worktreeInclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            ".env",
+            ".env.*"
+          ],
+          "markdownDescription": "%config.worktreeInclude%"
+        },
+        "paneherd.orchestration.spillToCodexAt": {
+          "type": "number",
+          "default": 90,
+          "minimum": 0,
+          "maximum": 100,
+          "markdownDescription": "%config.orchestration.spillToCodexAt%"
+        },
+        "paneherd.awaySummaryMinutes": {
+          "type": "number",
+          "default": 60,
+          "minimum": 0,
+          "markdownDescription": "%config.awaySummaryMinutes%"
+        },
+        "paneherd.mergeQueue.checkCommand": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "%config.mergeQueue.checkCommand%"
+        },
+        "paneherd.mergeQueue.checkMinutes": {
+          "type": "number",
+          "default": 15,
+          "minimum": 1,
+          "maximum": 240,
+          "scope": "resource",
+          "markdownDescription": "%config.mergeQueue.checkMinutes%"
+        },
+        "paneherd.warnColdCacheOnSend": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.warnColdCacheOnSend%"
+        },
+        "paneherd.queueHoldAtPercent": {
+          "type": "number",
+          "default": 98,
+          "minimum": 0,
+          "maximum": 100,
+          "markdownDescription": "%config.queueHoldAtPercent%"
+        },
+        "paneherd.worktreePort": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 64000,
+          "markdownDescription": "%config.worktreePort%"
+        },
+        "paneherd.stallMinutes": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "maximum": 240,
+          "markdownDescription": "%config.stallMinutes%"
+        },
+        "paneherd.codexPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.codexPath%"
+        },
+        "paneherd.codexExtraArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "%config.codexExtraArgs%"
+        },
+        "paneherd.copilotPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.copilotPath%"
+        },
+        "paneherd.copilotExtraArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "%config.copilotExtraArgs%"
+        },
+        "paneherd.geminiPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.geminiPath%"
+        },
+        "paneherd.geminiExtraArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "%config.geminiExtraArgs%"
+        },
+        "paneherd.antigravityPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.antigravityPath%"
+        },
+        "paneherd.antigravityExtraArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "%config.antigravityExtraArgs%"
+        },
+        "paneherd.cursorPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.cursorPath%"
+        },
+        "paneherd.cursorExtraArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "%config.cursorExtraArgs%"
+        },
+        "paneherd.opencodePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.opencodePath%"
+        },
+        "paneherd.opencodeExtraArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "%config.opencodeExtraArgs%"
+        },
+        "paneherd.qwenPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.qwenPath%"
+        },
+        "paneherd.qwenExtraArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "%config.qwenExtraArgs%"
+        },
+        "paneherd.droidPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.droidPath%"
+        },
+        "paneherd.droidExtraArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "%config.droidExtraArgs%"
+        },
+        "paneherd.custom1Path": { "type": "string", "default": "", "markdownDescription": "%config.customPath%" },
+        "paneherd.custom1Label": { "type": "string", "default": "", "markdownDescription": "%config.customLabel%" },
+        "paneherd.custom1ExtraArgs": { "type": "array", "items": { "type": "string" }, "default": [], "markdownDescription": "%config.customArgs%" },
+        "paneherd.custom2Path": { "type": "string", "default": "", "markdownDescription": "%config.customPath%" },
+        "paneherd.custom2Label": { "type": "string", "default": "", "markdownDescription": "%config.customLabel%" },
+        "paneherd.custom2ExtraArgs": { "type": "array", "items": { "type": "string" }, "default": [], "markdownDescription": "%config.customArgs%" },
+        "paneherd.custom3Path": { "type": "string", "default": "", "markdownDescription": "%config.customPath%" },
+        "paneherd.custom3Label": { "type": "string", "default": "", "markdownDescription": "%config.customLabel%" },
+        "paneherd.custom3ExtraArgs": { "type": "array", "items": { "type": "string" }, "default": [], "markdownDescription": "%config.customArgs%" },
+        "paneherd.defaultAgent": {
+          "type": "string",
+          "enum": [
+            "claude",
+            "codex",
+            "copilot",
+            "gemini",
+            "antigravity",
+            "cursor",
+            "opencode",
+            "qwen",
+            "droid"
+          ],
+          "enumDescriptions": [
+            "%config.defaultAgent.claude%",
+            "%config.defaultAgent.codex%",
+            "%config.defaultAgent.copilot%",
+            "%config.defaultAgent.gemini%",
+            "%config.defaultAgent.antigravity%",
+            "%config.defaultAgent.cursor%",
+            "%config.defaultAgent.opencode%",
+            "%config.defaultAgent.qwen%",
+            "%config.defaultAgent.droid%"
+          ],
+          "default": "claude",
+          "markdownDescription": "%config.defaultAgent%"
+        },
+        "paneherd.terminal": {
+          "type": "string",
+          "enum": [
+            "native",
+            "paneherd"
+          ],
+          "enumDescriptions": [
+            "%config.terminal.native%",
+            "%config.terminal.paneherd%"
+          ],
+          "default": "native",
+          "tags": [
+            "experimental"
+          ],
+          "markdownDescription": "%config.terminal%"
+        },
+        "paneherd.claudeIdeIntegration": {
+          "type": "boolean",
+          "default": false,
+          "tags": [
+            "experimental"
+          ],
+          "markdownDescription": "%config.claudeIdeIntegration%"
+        },
+        "paneherd.autoColor": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.autoColor%"
+        },
+        "paneherd.density": {
+          "type": "string",
+          "enum": [
+            "comfortable",
+            "compact"
+          ],
+          "enumDescriptions": [
+            "%config.density.comfortable%",
+            "%config.density.compact%"
+          ],
+          "default": "comfortable",
+          "markdownDescription": "%config.density%"
+        },
+        "paneherd.fontScale": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.8,
+          "maximum": 1.6,
+          "markdownDescription": "%config.fontScale%"
+        },
+        "paneherd.paneDetails": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "project",
+              "status",
+              "usage"
+            ]
+          },
+          "uniqueItems": true,
+          "default": [
+            "project",
+            "status",
+            "usage"
+          ],
+          "markdownDescription": "%config.paneDetails%"
+        },
+        "paneherd.sessionPrompt": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.sessionPrompt%"
+        },
+        "paneherd.statusPalette": {
+          "type": "string",
+          "enum": [
+            "default",
+            "colorblind"
+          ],
+          "enumDescriptions": [
+            "%config.statusPalette.default%",
+            "%config.statusPalette.colorblind%"
+          ],
+          "default": "default",
+          "markdownDescription": "%config.statusPalette%"
+        },
+        "paneherd.statusColors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ready": {
+              "type": "string",
+              "description": "%config.statusColors.ready%"
+            },
+            "working": {
+              "type": "string",
+              "description": "%config.statusColors.working%"
+            },
+            "attention": {
+              "type": "string",
+              "description": "%config.statusColors.attention%"
+            },
+            "error": {
+              "type": "string",
+              "description": "%config.statusColors.error%"
+            }
+          },
+          "default": {},
+          "markdownDescription": "%config.statusColors%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "test:e2e": "node esbuild.mjs && node test/run.mjs",
+    "package": "node scripts/node-pty.mjs && node esbuild.mjs --production && vsce package --no-dependencies --out dist/"
+  },
+  "dependencies": {
+    "@paneherd/core": "0.1.0",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/addon-search": "0.16.0",
+    "@xterm/addon-unicode11": "0.9.0",
+    "@xterm/addon-web-links": "0.12.0",
+    "@xterm/addon-webgl": "0.19.0",
+    "@xterm/xterm": "6.0.0"
+  }
+}

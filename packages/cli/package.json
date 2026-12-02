@@ -1,0 +1,32 @@
+{
+  "name": "paneherd",
+  "version": "0.1.2",
+  "description": "Paneherd for the terminal: every Claude Code session's state, your 5-hour and weekly limits in the tmux status line, and one inbox for all permission prompts.",
+  "license": "MIT",
+  "homepage": "https://paneherd.com/terminal",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "tmux",
+    "cli",
+    "permissions",
+    "usage-limits",
+    "agents"
+  ],
+  "type": "module",
+  "bin": {
+    "paneherd": "dist/cli.cjs"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "test": "node --test \"test/*.test.ts\""
+  }
+}

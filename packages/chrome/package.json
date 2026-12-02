@@ -1,0 +1,12 @@
+{
+  "name": "paneherd-companion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Paneherd Companion for Chrome: badge, notifications and permission answers for the Paneherd VS Code extension, over 127.0.0.1.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "package": "node build.mjs --zip",
+    "test:smoke": "node build.mjs && node test/smoke.ts"
+  }
+}

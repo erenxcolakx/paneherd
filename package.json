@@ -1,0 +1,38 @@
+{
+  "name": "paneherd-workspace",
+  "private": true,
+  "description": "Paneherd: run several Claude Code sessions side by side. Workspace for the shared core and the editor/standalone shells.",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/vscode",
+    "packages/meter"
+  ],
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "typecheck": "tsc -p packages/core && tsc -p packages/vscode && tsc -p packages/vscode/webview && tsc -p packages/meter && tsc -p packages/cli && tsc -p packages/chrome && tsc -p packages/chrome/test",
+    "test:core": "node --test \"packages/core/test/*.test.ts\"",
+    "test:unit": "node --test \"packages/vscode/test/unit/*.test.ts\" \"packages/meter/test/unit/*.test.ts\" \"packages/cli/test/*.test.ts\"",
+    "build": "npm run build -w paneherd",
+    "build:chrome": "node packages/chrome/build.mjs",
+    "build:cli": "node packages/cli/esbuild.mjs",
+    "test:e2e": "npm run test:e2e -w paneherd",
+    "test:chrome": "node packages/chrome/build.mjs && node packages/chrome/test/smoke.ts",
+    "package": "npm run package -w paneherd",
+    "publish:openvsx": "node -e \"const v=require('./packages/vscode/package.json').version;require('child_process').execSync('npx ovsx publish packages/vscode/dist/paneherd-'+v+'.vsix',{stdio:'inherit'})\"",
+    "package:chrome": "node packages/chrome/build.mjs --zip",
+    "check": "npm run typecheck && npm run test:core && npm run test:unit && npm run build && npm run build:chrome && npm run build:cli"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "@types/vscode": "1.95.0",
+    "@vscode/test-electron": "2.5.2",
+    "@vscode/vsce": "3.6.0",
+    "esbuild": "0.25.10",
+    "jsqr": "1.4.0",
+    "playwright": "^1.65.1",
+    "typescript": "5.9.3"
+  }
+}

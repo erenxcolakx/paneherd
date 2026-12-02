@@ -1,0 +1,121 @@
+/* Paneherd's own terminal: a rounded card whose outline shows the pane's status, as in the
+   site video. The pane's own color marks the bar and the agent square in the header. */
+:root {
+  --ok: var(--vscode-paneherd-ready, var(--vscode-testing-iconPassed, #3fb950));
+  --busy: var(--vscode-paneherd-working, var(--vscode-charts-blue, #4ea1ff));
+  --warn: var(--vscode-paneherd-waiting, var(--vscode-editorWarning-foreground, #d29922));
+  --err: var(--vscode-paneherd-error, var(--vscode-errorForeground, #f85149));
+  --muted: var(--vscode-descriptionForeground);
+  --line: var(--vscode-widget-border, var(--vscode-panel-border, rgba(128, 128, 128, 0.35)));
+  --term-bg: var(--vscode-terminal-background, var(--vscode-editor-background));
+  /* The status color; a pane with no status to show uses its own color, toned down. */
+  --st: color-mix(in srgb, var(--pane) 55%, var(--line));
+}
+
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--vscode-editor-background); }
+body { padding: 0; }
+
+.card {
+  position: absolute; inset: 8px;
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 16px;
+  background: var(--term-bg);
+  box-shadow: 0 0 0 0 transparent;
+  transition: box-shadow 0.25s ease-out;
+}
+/* The outline is an overlay, so the header and the terminal never paint over it. */
+.card::after {
+  content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--st) 75%, transparent);
+  transition: box-shadow 0.25s ease-out;
+}
+.card.st-ok { --st: var(--ok); }
+.card.st-busy { --st: var(--busy); }
+.card.st-warn { --st: var(--warn); }
+.card.st-err { --st: var(--err); }
+.card.st-muted { --st: color-mix(in srgb, var(--muted) 60%, var(--line)); }
+
+/* The pane taking the keyboard: full-strength outline and a glow. */
+.card.focus::after { box-shadow: inset 0 0 0 2.5px var(--st); }
+/* A file dragged over the pane: dashed, like a drop zone. */
+.card.drop::after { box-shadow: none; outline: 2px dashed var(--vscode-focusBorder); outline-offset: -6px; border-radius: 12px; }
+.card.focus { box-shadow: 0 0 22px -2px color-mix(in srgb, var(--st) 45%, transparent); }
+/* Waiting on you or going in circles: the glow breathes until you look. Working hums. */
+.card.st-warn, .card.st-err { animation: call 1.8s ease-in-out infinite; }
+.card.st-busy { animation: hum 2.6s ease-in-out infinite; }
+@keyframes call {
+  50% { box-shadow: 0 0 26px 0 color-mix(in srgb, var(--st) 55%, transparent); }
+}
+@keyframes hum {
+  50% { box-shadow: 0 0 16px -4px color-mix(in srgb, var(--st) 40%, transparent); }
+}
+
+.head {
+  display: flex; align-items: center; gap: 10px; min-width: 0;
+  padding: 12px 16px 10px 14px;
+  /* The status tint sits in the header and fades into the terminal's own color below it. */
+  background: linear-gradient(color-mix(in srgb, var(--st) 16%, var(--term-bg)), var(--term-bg));
+  font-family: var(--vscode-editor-font-family, ui-monospace, monospace);
+  font-size: 12.5px; line-height: 20px; white-space: nowrap;
+}
+.bar { flex: none; width: 5px; height: 20px; border-radius: 3px; background: var(--pane); }
+.name { color: var(--vscode-foreground); font-weight: 800; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; min-width: 0; letter-spacing: 0.01em; }
+.agent {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+  padding: 0 8px 0 6px; border-radius: 6px; background: color-mix(in srgb, var(--pane) 12%, transparent);
+}
+.agent i { width: 9px; height: 9px; border-radius: 3px; background: var(--pane); }
+.project { color: var(--muted); opacity: 0.75; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+.chip {
+  flex: none; margin-left: auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 1px 11px 1px 9px; border-radius: 99px;
+  border: 1.5px solid var(--st);
+  background: color-mix(in srgb, var(--st) 18%, transparent);
+  color: var(--st);
+  font-size: 12px; font-weight: 700;
+}
+.chip::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.card.st-busy .chip::before { animation: blink 1s ease-in-out infinite; }
+.card.st-warn .chip::before, .card.st-err .chip::before { animation: blink 0.7s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.chip[hidden], .project[hidden] { display: none; }
+
+.term { flex: 1; min-height: 0; padding: 2px 8px 10px 16px; }
+.term .xterm { height: 100%; }
+/* xterm.css paints the viewport black; the strip under the last row would show it. */
+.xterm .xterm-viewport { background-color: var(--term-bg) !important; }
+.xterm .xterm-scrollable-element > .scrollbar > .scra { display: none; }
+.xterm .xterm-scrollable-element > .shadow,
+.xterm .xterm-scrollable-element > .scrollbar.horizontal { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .chip::before { animation: none !important; }
+}
+
+/* Find (Ctrl+F): a small bar at the top right of the terminal, like VS Code's. */
+.find {
+  position: absolute; top: 46px; right: 18px; z-index: 6;
+  display: flex; align-items: center; gap: 4px;
+  padding: 4px 4px 4px 8px; border-radius: 8px;
+  background: var(--vscode-editorWidget-background, var(--term-bg));
+  border: 1px solid var(--vscode-editorWidget-border, var(--line));
+  box-shadow: 0 2px 8px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.36));
+  font-family: var(--vscode-font-family); font-size: 12px;
+}
+.find[hidden] { display: none; }
+.find input {
+  width: 180px; min-height: 22px; padding: 2px 6px; border-radius: 4px;
+  color: var(--vscode-input-foreground); background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, transparent); outline: none; font: inherit;
+}
+.find input:focus { border-color: var(--vscode-focusBorder); }
+.find.none input { border-color: var(--vscode-inputValidation-errorBorder, var(--err)); }
+.find .count { min-width: 44px; text-align: center; color: var(--muted); }
+.find button {
+  width: 24px; height: 24px; border: none; border-radius: 4px; cursor: pointer;
+  background: none; color: var(--vscode-foreground); font: inherit; font-size: 14px; line-height: 1;
+}
+.find button:hover { background: var(--vscode-toolbar-hoverBackground); }

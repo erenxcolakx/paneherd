@@ -1,0 +1,51 @@
+{
+  "name": { "message": "Paneherd Companion" },
+  "description": { "message": "A badge, notifications and permission answers in Chrome for Claude Code panes in the Paneherd VS Code extension. Local only." },
+
+  "titleUnpaired": { "message": "Paneherd: not connected to VS Code" },
+  "titleNoWindow": { "message": "Paneherd: waiting for VS Code" },
+  "titleWaiting": { "message": "Paneherd: $COUNT$ waiting for you", "placeholders": { "count": { "content": "$1" } } },
+  "titleIdle": { "message": "Paneherd: no pane needs you" },
+
+  "state_starting": { "message": "Starting" },
+  "state_ready": { "message": "Ready" },
+  "state_working": { "message": "Working" },
+  "state_permission": { "message": "Needs permission" },
+  "state_question": { "message": "Has a question" },
+  "state_finished": { "message": "Your turn" },
+  "state_exited": { "message": "Ended" },
+
+  "allow": { "message": "Allow" },
+  "always": { "message": "Always" },
+  "alwaysTitle": { "message": "Allow, and do not ask again for calls like this (the dialog's \"don't ask again\")" },
+  "deny": { "message": "Deny" },
+  "show": { "message": "Show" },
+  "showTitle": { "message": "Show this pane in the editor" },
+  "permissions": { "message": "Permission requests" },
+  "panes": { "message": "Panes" },
+  "noPanes": { "message": "No panes open in this window." },
+  "proInbox": { "message": "With Paneherd Pro, answer permission prompts here." },
+  "forget": { "message": "Disconnect this browser" },
+  "forgetTitle": { "message": "Forget the pairing. To connect again, enter a new code from VS Code." },
+
+  "waitingTitle": { "message": "Waiting for VS Code" },
+  "waitingText": { "message": "Paired. Open a VS Code window with Paneherd; it shows up here within 30 seconds." },
+
+  "pairTitle": { "message": "Connect to VS Code" },
+  "pairStep1": { "message": "Install Paneherd 0.5 or later in VS Code or Cursor." },
+  "pairStep2": { "message": "Run “Paneherd: Connect the Chrome Companion…” from the Command Palette." },
+  "pairStep3": { "message": "Enter the code it shows:" },
+  "codeLabel": { "message": "Pairing code" },
+  "connect": { "message": "Connect" },
+  "connecting": { "message": "Connecting…" },
+  "pairError_format": { "message": "Enter the 6 characters VS Code shows, like ABC-DEF." },
+  "pairError_code": { "message": "VS Code did not accept this code. A code works once, for 5 minutes: run the command again for a new one." },
+  "pairError_version": { "message": "Paneherd in VS Code and this extension speak different versions. Update both." },
+  "pairError_nowindow": { "message": "No VS Code window is waiting for a code. Run the command in VS Code first." },
+
+  "openTitle": { "message": "Opening the editor…" },
+  "opening": { "message": "Opening the editor at the pane…" },
+  "openHint": { "message": "If Chrome asks, allow it to open the editor. This tab closes by itself." },
+  "openFailed": { "message": "This link cannot open an editor." },
+  "close": { "message": "Close" }
+}

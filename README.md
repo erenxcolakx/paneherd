@@ -102,7 +102,11 @@ Copilot's premium requests come from GitHub: after you click *Connect GitHub* in
 
 Claude's usage figures normally come from Claude Code's status line, so they update with each reply. `paneherd.liveClaudeUsage` is off by default; when you turn it on, Paneherd reads the sign-in token Claude Code keeps in `~/.claude/.credentials.json` and, once a minute, sends it to `api.anthropic.com/api/oauth/usage`, the request Claude Code's own `/usage` makes, so the figures stay current between replies. It never refreshes or stores the token, and an expired one is not sent. That endpoint is not documented and may change or stop working.
 
-Apart from that and a paired phone, nothing leaves your machine. Paneherd has no telemetry, and the license check needs no network access.
+Apart from that and a paired phone, nothing leaves your machine. Paneherd has no telemetry.
+
+## Open source
+
+Paneherd is free and open source under the MIT license. The source, the issue tracker and the changelog are at [github.com/erenxcolakx/paneherd](https://github.com/erenxcolakx/paneherd). Issues and pull requests are welcome.
 
 ## Settings
 

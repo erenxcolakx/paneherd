@@ -1,0 +1,10 @@
+{
+  "name": "@paneherd/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Editor-independent Paneherd logic: Claude session index, hook status, licensing, CLI discovery.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

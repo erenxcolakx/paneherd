@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // esbuild bundles this package into CommonJS for the extension host.
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "erasableSyntaxOnly": false,
+    "types": ["node", "vscode"]
+  },
+  "include": ["src", "test"]
+}
