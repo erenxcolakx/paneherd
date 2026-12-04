@@ -1,6 +1,6 @@
 # Paneherd
 
-Run Claude Code, Codex and other agent CLIs side by side in a grid, in VS Code or Cursor. See which session waits on you and how much of your limit is left.
+Run Claude Code, Codex and other coding agents side by side in VS Code and Cursor. Paneherd is free and open source (MIT), with unlimited panes. See which agent needs you, answer Claude Code permission prompts from one inbox, and check usage limits.
 
 **Free:** unlimited sessions · notifications · usage limits · worktrees · phone remote · permission inbox · merge queue · limit forecast
 

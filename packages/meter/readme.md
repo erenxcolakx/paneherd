@@ -8,6 +8,8 @@ Claude 5h 32% 7d 14%   Codex 5h 8% 7d 3%
 
 Hover for the reset times. Click for details and settings. The item turns yellow at your warning percentage (85% by default) and red at 95%.
 
+Running several Claude Code or Codex sessions? [See which one needs you in Paneherd](https://paneherd.com/go/paneherd/usage-meter-listing).
+
 ## Setup
 
 - **Codex**: nothing to do. The limits are read from the session logs Codex writes on this computer (`~/.codex/sessions`, or `$CODEX_HOME`). They update after each Codex reply.
@@ -43,7 +45,3 @@ Claude Code sends the whole conversation with every reply. While the prompt cach
 ## Why does Claude Code usage run out so fast?
 
 Long conversations, cache misses after a break, forgotten scheduled tasks and subagents are the usual causes. [This guide](https://paneherd.com/guides/claude-code-usage-running-out-fast) goes through them and shows how `/usage` finds yours.
-
-## From the makers of Paneherd
-
-[Paneherd](https://paneherd.com/?utm_source=usage-meter&utm_medium=readme) runs Claude Code, Codex, Copilot, Gemini and Cursor agents side by side in split panes, with one inbox for permission prompts, usage limits per pane, and a phone remote. This meter is free and works on its own.
