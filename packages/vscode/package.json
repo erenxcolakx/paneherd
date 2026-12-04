@@ -2,7 +2,7 @@
   "name": "paneherd",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "0.19.4",
+  "version": "0.19.5",
   "publisher": "paneherd",
   "license": "MIT",
   "homepage": "https://paneherd.com",
@@ -50,7 +50,7 @@
     "merge queue",
     "code review",
     "claude terminal",
-    "phone",
+    "grok build",
     "skip permissions"
   ],
   "icon": "media/icon.png",

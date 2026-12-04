@@ -1,7 +1,8 @@
 // Permission prompts from every pane, answered in one place.
 //
-// A pane's PermissionRequest hook waits here while Claude shows its own dialog in
-// the terminal; whichever answers first wins. A later hook event from the same
+// A pane's PermissionRequest hook waits here. Claude shows its dialog in the
+// terminal concurrently; Codex shows its own dialog after a shorter timeout.
+// A later hook event from the same
 // pane shows the prompt was settled in the terminal (the tool ran, the turn ended,
 // a new prompt started), and the entry goes away with no decision. So does an
 // entry whose hook gave up, and one left unanswered for PERMISSION_WAIT_S.
@@ -39,7 +40,7 @@ export class PermissionInbox implements vscode.Disposable {
   readonly #onDidAnswer = new vscode.EventEmitter<PendingPermission>();
   readonly onDidChange = this.#onDidChange.event;
   readonly onDidAdd = this.#onDidAdd.event;
-  /** A prompt got a decision here (not "terminal"); Claude acts on it right away. */
+  /** A prompt got a decision here (not "terminal"); the agent acts on it right away. */
   readonly onDidAnswer = this.#onDidAnswer.event;
 
   dispose(): void {
@@ -58,11 +59,11 @@ export class PermissionInbox implements vscode.Disposable {
   }
 
   /** Hold a PermissionRequest until the user decides or the prompt is settled elsewhere. */
-  wait(paneKey: string, call: ToolCall, ev: HookEvent, signal: AbortSignal, conflict: string | null): Promise<HookReply> {
+  wait(paneKey: string, call: ToolCall, ev: HookEvent, signal: AbortSignal, conflict: string | null, timeoutS = PERMISSION_WAIT_S): Promise<HookReply> {
     if (signal.aborted) return Promise.resolve(null);
     return new Promise((resolve) => {
       const item: PendingPermission = { id: randomUUID(), paneKey, call, suggestions: ev.permissionSuggestions, since: Date.now(), conflict };
-      const timer = setTimeout(() => this.#settle(item.id, null), PERMISSION_WAIT_S * 1000);
+      const timer = setTimeout(() => this.#settle(item.id, null), timeoutS * 1000);
       this.#entries.set(item.id, { item, signature: toolSignature(call), resolve, timer });
       signal.addEventListener('abort', () => this.#settle(item.id, null), { once: true });
       this.#onDidChange.fire();

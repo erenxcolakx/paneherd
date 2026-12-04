@@ -29,6 +29,8 @@ export const CODEX_HOOK_EVENTS = ['SessionStart', 'UserPromptSubmit', 'PreToolUs
 /** What the pane's terminal puts in the environment for the hooks' curl. */
 export const CODEX_HOOK_ENV = { pane: 'PANEHERD_PANE', port: 'PANEHERD_PORT', token: 'PANEHERD_TOKEN' } as const;
 
+// Give the phone a short window to answer, then let Codex show its own terminal prompt.
+export const CODEX_PERMISSION_WAIT_S = 90;
 const HOOK_TIMEOUT_S = 5;
 
 /** `curl --variable` and `--expand-*` arrived in curl 8.3. */
@@ -45,15 +47,16 @@ export function codexHookFileName(event: string): string {
 
 /**
  * The curl config for one event. It sends the hook's JSON from stdin to the
- * server, and prints nothing: Codex treats a hook's output as its own.
+ * server. Only PermissionRequest prints the decision JSON for Codex.
  */
 export function codexCurlConfig(event: string, platform: NodeJS.Platform): string {
   const { pane, port, token } = CODEX_HOOK_ENV;
+  const permission = event === 'PermissionRequest';
   return [
     'silent',
-    `output = "${platform === 'win32' ? 'NUL' : '/dev/null'}"`,
+    ...(permission ? ['fail'] : [`output = "${platform === 'win32' ? 'NUL' : '/dev/null'}"`]),
     'connect-timeout = 1',
-    'max-time = 3',
+    `max-time = ${permission ? CODEX_PERMISSION_WAIT_S + 5 : 3}`,
     'request = "POST"',
     `variable = %${pane}`,
     `variable = %${port}`,
@@ -77,7 +80,8 @@ export function codexHookArgs(o: { curlPath: string; configDir: string; platform
   const args: string[] = [];
   for (const event of CODEX_HOOK_EVENTS) {
     const command = `${curl} -K ${dir}/${codexHookFileName(event)}`;
-    args.push('-c', `hooks.${event}=[{hooks=[{type='command',command='${command}',timeout=${HOOK_TIMEOUT_S}}]}]`);
+    const timeout = event === 'PermissionRequest' ? CODEX_PERMISSION_WAIT_S + 10 : HOOK_TIMEOUT_S;
+    args.push('-c', `hooks.${event}=[{hooks=[{type='command',command='${command}',timeout=${timeout}}]}]`);
   }
   return args;
 }

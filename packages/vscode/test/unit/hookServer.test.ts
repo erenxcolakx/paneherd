@@ -126,6 +126,27 @@ test("Antigravity gets Paneherd's PreToolUse answer in its own shape, and nothin
   }
 });
 
+test('Codex permission hook returns a phone decision in its expected JSON shape', async () => {
+  const decision = { hookSpecificOutput: { hookEventName: 'PermissionRequest', decision: { behavior: 'allow' } } };
+  const h: HookHandlers = {
+    ...handlers({ c: 'codex' }).h,
+    onEvent: (_key, ev) => {
+      assert.equal(ev.name, 'PermissionRequest');
+      assert.equal(ev.toolName, 'exec_command');
+      assert.deepEqual(ev.toolInput, { cmd: 'docker exec db psql' });
+      return decision;
+    },
+  };
+  const server = new HookServer(h);
+  const port = await server.start();
+  try {
+    const reply = await request(port, '/hook/c/PermissionRequest', server.token, 'POST', JSON.stringify({ tool_name: 'exec_command', tool_input: { cmd: 'docker exec db psql' } }));
+    assert.deepEqual(reply, { status: 200, body: JSON.stringify(decision) });
+  } finally {
+    server.dispose();
+  }
+});
+
 test('the Antigravity hook script does nothing outside a Paneherd pane and never fails', () => {
   for (const platform of ['win32', 'linux'] as const) {
     const { name, content } = antigravityHookScript(platform === 'win32' ? 'C:\\Program Files (x86)\\curl\\curl.exe' : "/opt/it's/curl", platform);

@@ -236,6 +236,7 @@ export class PaneManager implements vscode.Disposable {
   readonly #onNeedsYou = new vscode.EventEmitter<{ pane: Pane; looking: boolean }>();
   readonly #onAlarm = new vscode.EventEmitter<Pane>();
   readonly #onDidClose = new vscode.EventEmitter<string>();
+  readonly #onDidLook = new vscode.EventEmitter<Pane>();
   /** Fires on any pane or status change. */
   readonly onDidChange = this.#onDidChange.event;
   /** Fires when a pane starts needing the user while they are not looking at it. */
@@ -249,6 +250,8 @@ export class PaneManager implements vscode.Disposable {
   readonly onAlarm = this.#onAlarm.event;
   /** Fires with the key of a pane whose terminal closed. */
   readonly onDidClose = this.#onDidClose.event;
+  /** Fires when the user looks at a pane: its editor became active in a focused window. */
+  readonly onDidLook = this.#onDidLook.event;
 
   constructor(deps: PaneManagerDeps, web: SurfaceHost | null = null) {
     this.#deps = deps;
@@ -266,6 +269,7 @@ export class PaneManager implements vscode.Disposable {
       this.#onNeedsYou,
       this.#onAlarm,
       this.#onDidClose,
+      this.#onDidLook,
       { dispose: () => clearInterval(stallTimer) },
       native,
       ...this.#hosts.flatMap((h) => [
@@ -956,6 +960,7 @@ export class PaneManager implements vscode.Disposable {
   #acknowledgeSurface(t: PaneSurface): void {
     const p = this.#bySurface.get(t);
     if (!p || !vscode.window.state.focused) return;
+    this.#onDidLook.fire(p);
     if (p.away && p.away.seenAt === null) {
       p.away = { ...p.away, seenAt: Date.now() };
       this.#onDidChange.fire();

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.19.5
+
+- Codex permission prompts reach the permission inbox, the notification and the phone remote, with Allow and Deny (Codex's hook has no "don't ask again" answer). Codex shows its own dialog only after Paneherd answers, so a prompt from the pane you are looking at goes straight to Codex's dialog, looking at a waiting pane hands its prompt back to Codex, and a prompt nobody answers goes to Codex's dialog after 90 seconds. The permission inbox setting turns it off.
+- Codex asks once to trust Paneherd's hooks again, because the permission hook changed: choose **Trust all and continue**.
+- The listing names Grok Build, Cursor's new name.
+
 ## 0.19.4
 
 - Arrange grid spreads every pane into its own group on the first click. Before, it could stop halfway and leave new tabs stacked in the top-left group until you clicked it again.

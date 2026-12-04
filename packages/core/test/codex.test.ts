@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { chmodSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { CODEX_HOOK_EVENTS, bundledCodex, codexCurlConfig, codexHookArgs, curlExpandsVariables } from '../src/codex.ts';
+import { CODEX_HOOK_EVENTS, CODEX_PERMISSION_WAIT_S, bundledCodex, codexCurlConfig, codexHookArgs, curlExpandsVariables } from '../src/codex.ts';
 import { AGENTS, resolveAgent } from '../src/agents.ts';
 
 function touch(p: string) {
@@ -56,7 +56,7 @@ test("every pane gets the same hook text, so Codex's approval of it lasts", () =
     assert.equal(a[i * 2], '-c');
     assert.equal(
       a[i * 2 + 1],
-      `hooks.${event}=[{hooks=[{type='command',command='C:/Windows/System32/curl.exe -K C:/Users/me/AppData/Roaming/Code/globalStorage/paneherd/codex/codex-${event}.curlrc',timeout=5}]}]`,
+      `hooks.${event}=[{hooks=[{type='command',command='C:/Windows/System32/curl.exe -K C:/Users/me/AppData/Roaming/Code/globalStorage/paneherd/codex/codex-${event}.curlrc',timeout=${event === 'PermissionRequest' ? CODEX_PERMISSION_WAIT_S + 10 : 5}}]}]`,
     );
   }
   // Nothing in the arguments names a pane, a port or a token.
@@ -79,6 +79,14 @@ test('the curl config reads pane, port and token from the environment and prints
   assert.match(win, /^output = "NUL"$/m);
   assert.match(codexCurlConfig('Stop', 'linux'), /^output = "\/dev\/null"$/m);
   assert.equal(codexCurlConfig('Stop', 'linux'), codexCurlConfig('Stop', 'linux'));
+});
+
+test('Codex permission hook prints the decision and waits for a phone answer', () => {
+  const config = codexCurlConfig('PermissionRequest', 'win32');
+  assert.match(config, /^fail$/m);
+  assert.match(config, new RegExp(`^max-time = ${CODEX_PERMISSION_WAIT_S + 5}$`, 'm'));
+  assert.doesNotMatch(config, /^output = /m);
+  assert.match(config, /\/PermissionRequest"$/m);
 });
 
 test('a new session starts plainly and a known one resumes by id, hooks after the subcommand', () => {

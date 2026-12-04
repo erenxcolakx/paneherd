@@ -1,6 +1,6 @@
 {
   "displayName": "Paneherd: Multiple Claude Code Sessions & Codex, Git Worktrees, Notifications",
-  "description": "Run multiple Claude Code and Codex sessions side by side in VS Code, each in its own git worktree if you want, plus Copilot, Gemini, Antigravity and Cursor. Free: unlimited sessions, a notification or sound when an agent finishes or needs you, usage limits, a phone remote, one inbox for every Claude Code permission prompt, a merge queue and review by another agent.",
+  "description": "Run multiple Claude Code and Codex sessions side by side in VS Code or Grok Build (formerly Cursor), each in its own git worktree if you want, plus Copilot, Gemini, Antigravity and Cursor. Free: unlimited sessions, a notification or sound when an agent finishes or needs you, usage limits, a phone remote, one inbox for every Claude Code and Codex permission prompt, a merge queue and review by another agent.",
   "untrusted": "Paneherd starts the Claude Code CLI in your folders, which needs a trusted workspace.",
   "view.sessions": "Sessions",
   "cmd.newSession": "New Session",

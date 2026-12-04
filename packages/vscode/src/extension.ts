@@ -52,6 +52,7 @@ import {
   type AwaySummary,
   spillable,
   CODEX_ROOM_BELOW,
+  CODEX_PERMISSION_WAIT_S,
   type QuotaView,
   planWorkers,
   type PlanEstimate,
@@ -718,6 +719,16 @@ export async function activate(context: vscode.ExtensionContext): Promise<Panehe
     // Codex logs its limits with each reply; the turn is over by Stop.
     if (pane?.agent === 'codex' && ev.name === 'Stop') scheduleCodexLimits(1000);
     if (pane?.agent === 'copilot' && ev.name === 'Stop') scheduleCopilotQuota(3000);
+    if (pane?.agent === 'codex') {
+      inbox.observe(key, ev);
+      if (ev.name === 'PermissionRequest' && ev.toolName) {
+        if (!license.entitlements.permissionInbox || !config().get<boolean>('permissionInbox', true)) return null;
+        // Codex shows its own dialog only after this hook returns: someone looking at the pane gets it at once.
+        if (panes.isLookingAt(pane)) return null;
+        return inbox.wait(key, { name: ev.toolName, input: ev.toolInput }, ev, signal, null, CODEX_PERMISSION_WAIT_S);
+      }
+      return null;
+    }
     // Antigravity's PreToolUse waits for an answer, so the budget and shared-file guards apply,
     // even though its transcripts and usage data are not Claude Code's.
     if (pane && !AGENTS[pane.agent].full && pane.agent !== 'antigravity') return null;
@@ -1133,7 +1144,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<Panehe
           })
         : [],
       // Only agents whose prompts Pro can hold: the inbox would never show another agent's.
-      permissionLocked: !ent.permissionInbox && panes.panes.some((p) => p.status.state === 'permission' && (AGENTS[p.agent].full || p.agent === 'antigravity')),
+      permissionLocked: !ent.permissionInbox && panes.panes.some((p) => p.status.state === 'permission' && (AGENTS[p.agent].full || p.agent === 'codex' || p.agent === 'antigravity')),
       usage: config().get<boolean>('usageLimits', true)
         ? {
             limits: usage,
@@ -2328,6 +2339,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<Panehe
       inbox.dropPane(key);
       conflictNotes.delete(key);
       fileWrites.prune(Date.now(), key);
+    }),
+    // A held Codex prompt hides Codex's own dialog; looking at the pane hands it back to the terminal.
+    panes.onDidLook((p) => {
+      if (p.agent === 'codex') inbox.dropPane(p.key);
     }),
     panes.onAlarm((p) => {
       const alarm = p.activity.alarm;
