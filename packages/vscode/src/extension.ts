@@ -61,6 +61,7 @@ import {
   codexSessionsDir,
   findCodexRollout,
   readCodexContext,
+  readCodexReviewer,
   fetchCopilotQuota,
   fetchClaudeUsage,
   readClaudeOAuthToken,
@@ -699,6 +700,16 @@ export async function activate(context: vscode.ExtensionContext): Promise<Panehe
   const worktreeStates = new Map<string, { commits: number; changes: number; testsChanged: number }>();
   /** Per Codex session id: its rollout file, once found. */
   const codexRollouts = new Map<string, string>();
+  /** Codex's approvals reviewer for a session ("auto_review" for "Approve for me"), from its rollout log. */
+  const codexReviewer = async (sessionId: string | null): Promise<string | null> => {
+    if (!sessionId) return null;
+    let file = codexRollouts.get(sessionId);
+    if (!file) {
+      file = (await findCodexRollout(codexSessionsDir(), sessionId).catch(() => null)) ?? undefined;
+      if (file) codexRollouts.set(sessionId, file);
+    }
+    return file ? readCodexReviewer(file).catch(() => null) : null;
+  };
   /** Pace from successive % readings for the week, Codex and Copilot windows. */
   const pace = new UsagePace(context.globalState.get<unknown>(USAGE_PACE_KEY));
   let weekForecast: WindowForecast | null = null;
@@ -725,7 +736,11 @@ export async function activate(context: vscode.ExtensionContext): Promise<Panehe
         if (!license.entitlements.permissionInbox || !config().get<boolean>('permissionInbox', true)) return null;
         // Codex shows its own dialog only after this hook returns: someone looking at the pane gets it at once.
         if (panes.isLookingAt(pane)) return null;
-        return inbox.wait(key, { name: ev.toolName, input: ev.toolInput }, ev, signal, null, CODEX_PERMISSION_WAIT_S);
+        const call = { name: ev.toolName, input: ev.toolInput };
+        // Codex's own reviewer ("Approve for me") runs only after this hook: holding the prompt would stall it.
+        return codexReviewer(ev.sessionId ?? panes.currentSessionId(pane)).then((reviewer) =>
+          reviewer === 'auto_review' || signal.aborted ? null : inbox.wait(key, call, ev, signal, null, CODEX_PERMISSION_WAIT_S),
+        );
       }
       return null;
     }

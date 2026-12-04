@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.6
+
+- Codex with *Approve for me* on: Paneherd no longer holds its permission prompts. Codex's own reviewer runs only after Paneherd answers, so an unattended session waited up to 90 seconds on every command that needed approval.
+
 ## 0.19.5
 
 - Codex permission prompts reach the permission inbox, the notification and the phone remote, with Allow and Deny (Codex's hook has no "don't ask again" answer). Codex shows its own dialog only after Paneherd answers, so a prompt from the pane you are looking at goes straight to Codex's dialog, looking at a waiting pane hands its prompt back to Codex, and a prompt nobody answers goes to Codex's dialog after 90 seconds. The permission inbox setting turns it off.

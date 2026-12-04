@@ -61,3 +61,50 @@ export async function readCodexContext(file: string): Promise<ContextFill | null
     await fh.close();
   }
 }
+
+/**
+ * Who reviews a Codex session's approval requests, from the newest `turn_context` in its
+ * rollout log: `auto_review` when Codex's own reviewer decides ("Approve for me"), `user`
+ * or null otherwise. Codex writes one per turn, so a mid-session /permissions change shows.
+ */
+export function parseCodexReviewer(line: string): string | null {
+  let e: unknown;
+  try {
+    e = JSON.parse(line);
+  } catch {
+    return null;
+  }
+  const payload = e && typeof e === 'object' ? (e as Record<string, unknown>).payload : undefined;
+  if (!payload || typeof payload !== 'object') return null;
+  const p = payload as Record<string, unknown>;
+  if ((e as Record<string, unknown>).type !== 'turn_context' && p.type !== 'turn_context') return null;
+  return typeof p.approvals_reviewer === 'string' ? p.approvals_reviewer : null;
+}
+
+/** The approvals reviewer of the newest turn in a rollout file, or null when none is found in its last 256 KiB. */
+export async function readCodexReviewer(file: string): Promise<string | null> {
+  let size: number;
+  try {
+    size = (await stat(file)).size;
+  } catch {
+    return null;
+  }
+  const start = Math.max(0, size - TAIL);
+  const fh = await open(file, 'r');
+  try {
+    const buf = Buffer.alloc(size - start);
+    await fh.read(buf, 0, buf.length, start);
+    const lines = buf.toString('utf8').split('\n');
+    if (start > 0) lines.shift();
+    for (let n = lines.length - 1; n >= 0; n--) {
+      const line = lines[n];
+      if (!line || !line.includes('"turn_context"')) continue;
+      const reviewer = parseCodexReviewer(line);
+      if (reviewer !== null || line.includes('"approvals_reviewer"')) return reviewer;
+      return null;
+    }
+    return null;
+  } finally {
+    await fh.close();
+  }
+}
