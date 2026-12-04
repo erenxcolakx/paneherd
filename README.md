@@ -106,7 +106,7 @@ Apart from that and a paired phone, nothing leaves your machine. Paneherd has no
 
 ## Open source
 
-Paneherd is free and open source under the MIT license. The source, the issue tracker and the changelog are at [github.com/erenxcolakx/paneherd](https://github.com/erenxcolakx/paneherd). Issues and pull requests are welcome.
+Paneherd is free and open source under the MIT license. The source, the issue tracker and the changelog are at [github.com/erenxcolakx/paneherd](https://github.com/erenxcolakx/paneherd). Issues and pull requests are welcome. If Paneherd helps you, a star on GitHub helps other developers find it.
 
 ## Settings
 
