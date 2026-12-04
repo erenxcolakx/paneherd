@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.4
+
+- Arrange grid spreads every pane into its own group on the first click. Before, it could stop halfway and leave new tabs stacked in the top-left group until you clicked it again.
+
 ## 0.19.3
 
 - The extension listing now leads with multi-agent support, the MIT license, and free unlimited panes.

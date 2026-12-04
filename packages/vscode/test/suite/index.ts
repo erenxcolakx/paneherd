@@ -525,6 +525,38 @@ test('a CLI that exits, cleanly or not, leaves the grid', async () => {
   assert.equal(logOf(clean!).find((e) => e.hook === 'SessionEnd')?.code, 0);
 });
 
+test('Arrange distributes six Paneherd webviews on the first click', async () => {
+  const settings = vscode.workspace.getConfiguration('paneherd');
+  const config = vscode.ConfigurationTarget.Global;
+  const previous = settings.inspect<string>('terminal')?.globalValue;
+  const codexPath = settings.inspect<string>('codexPath')?.globalValue;
+  await settings.update('terminal', 'paneherd', config);
+  const opened: Pane[] = [];
+  const isPane = (tab: vscode.Tab) => tab.input instanceof vscode.TabInputWebview &&
+    tab.input.viewType.endsWith('paneherd.pane');
+  try {
+    await settings.update('codexPath', process.env.PANEHERD_FAKE_CODEX, config);
+    for (let i = 0; i < 6; i++) {
+      const agent = i % 2 === 0 ? 'claude' : 'codex';
+      const key = await vscode.commands.executeCommand<string | undefined>('paneherd.newSession', { cwd: ws, agent });
+      assert.ok(key, agent + ' pane opened');
+      const pane = api.panes.get(key);
+      assert.ok(pane);
+      assert.equal(pane.agent, agent);
+      opened.push(pane);
+    }
+    await vscode.commands.executeCommand('vscode.setEditorLayout', { groups: [{}] });
+    await waitFor(() => vscode.window.tabGroups.all.some((group) => group.tabs.filter(isPane).length === 6), 'six tabs stacked');
+    await vscode.commands.executeCommand('paneherd.arrange');
+    const groups = vscode.window.tabGroups.all.filter((group) => group.tabs.some(isPane));
+    assert.deepEqual(groups.map((group) => group.tabs.filter(isPane).length), [1, 1, 1, 1, 1, 1]);
+  } finally {
+    for (const pane of opened) api.panes.close(pane.key);
+    await settings.update('codexPath', codexPath, config);
+    await settings.update('terminal', previous, config);
+  }
+});
+
 test("Paneherd's own terminal: a pane runs in a webview over a pty, with hooks, broadcast, its header, Restart and exits as in a VS Code terminal", async () => {
   const cfg = () => vscode.workspace.getConfiguration('paneherd');
   await cfg().update('terminal', 'paneherd', vscode.ConfigurationTarget.Global);

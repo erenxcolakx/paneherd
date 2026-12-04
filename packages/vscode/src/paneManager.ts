@@ -214,6 +214,7 @@ export class PaneManager implements vscode.Disposable {
   readonly #deps: PaneManagerDeps;
   /** Insertion order is grid order. */
   readonly #panes = new Map<string, Pane>();
+  #arranging = false;
   readonly #native: NativeSurfaceHost;
   /** Paneherd's own terminal, when the extension gives one. */
   readonly #web: SurfaceHost | null;
@@ -769,21 +770,43 @@ export class PaneManager implements vscode.Disposable {
    * empties it, so no group closes and the group positions hold while panes move.
    */
   async arrange(): Promise<void> {
+    if (this.#arranging) return;
     const list = this.panes;
     if (!list.length) return;
-    for (const p of list) await this.#moveEditor(p, { to: 'first', by: 'group' });
-    await this.#applyLayout(list.length);
-    for (let i = 1; i < list.length; i++) await this.#moveEditor(list[i]!, { to: 'position', by: 'group', value: i + 1 });
+    this.#arranging = true;
+    try {
+      for (const pane of list) await this.#moveEditor(pane, 1);
+      const open = list.filter((pane) => pane.surface.isOpen());
+      if (!open.length) return;
+      await this.#applyLayout(open.length);
+      for (const [index, pane] of open.entries()) await this.#moveEditor(pane, index + 1);
+    } catch {
+      void vscode.window.showWarningMessage('Paneherd could not finish arranging the grid.');
+    } finally {
+      this.#arranging = false;
+    }
   }
 
-  /** Make the pane the active editor, then move it. */
-  async #moveEditor(p: Pane, to: { to: string; by: string; value?: number }): Promise<void> {
-    p.surface.show();
-    // show() returns before the pane is the active editor; moving earlier moves whatever editor still is.
-    const active = () => p.surface.isActiveEditor();
+  /** Wait for VS Code to activate the pane and acknowledge its new group. */
+  async #moveEditor(pane: Pane, column: number): Promise<void> {
+    const surface = pane.surface;
+    const inGroup = () => surface.isActiveEditor() && vscode.window.tabGroups.activeTabGroup.viewColumn === column;
+    for (let attempt = 0; attempt < 2 && surface.isOpen(); attempt++) {
+      surface.show();
+      if (!await this.#waitForEditor(surface, () => surface.isActiveEditor())) continue;
+      if (inGroup()) return;
+      await vscode.commands.executeCommand('moveActiveEditor', { to: 'position', by: 'group', value: column });
+      if (await this.#waitForEditor(surface, inGroup)) return;
+    }
+    if (surface.isOpen()) throw new Error('Pane did not reach its editor group');
+  }
+
+  async #waitForEditor(surface: PaneSurface, ready: () => boolean): Promise<boolean> {
     const until = Date.now() + ACTIVATE_WAIT_MS;
-    while (!active() && Date.now() < until) await new Promise((r) => setTimeout(r, PROMPT_POLL_MS));
-    if (active()) await vscode.commands.executeCommand('moveActiveEditor', to);
+    while (surface.isOpen() && !ready() && Date.now() < until) {
+      await new Promise((resolve) => setTimeout(resolve, PROMPT_POLL_MS));
+    }
+    return surface.isOpen() && ready();
   }
 
   async #applyLayout(n: number): Promise<void> {
